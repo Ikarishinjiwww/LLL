@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="ja" data-lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「怖さ」は文化の鏡 ― 番外資料パック / Group Ⅳ</title>
+<style>
+:root{
+  --bg:#20262C; --bg2:#272E35; --bg3:#2D353D;
+  --ink:#DBE0E5; --muted:#8B95A0; --faint:#5C6670; --line:#39424B;
+  --oni:#A8402F;      /* 怨 oxblood */
+  --oni-soft:#C56B53;
+  --hou:#C7B084;      /* 報 bone/bronze */
+  --hou-soft:#D9C9A6;
+  --blue:#8298A8;     /* 偽中国語 English */
+  --paper:#ECE7DB; --paper2:#E5DFD0; --paper-ink:#2A2620; --paper-mut:#857C6C; --paper-line:#D2C9B6;
+  --serif:"Noto Serif CJK JP","Noto Serif CJK SC",serif;
+  --sans:"Noto Sans CJK JP","Noto Sans CJK SC",sans-serif;
+  --mono:"DejaVu Sans Mono",monospace;
+  --wrap:660px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:var(--serif);line-height:1.85;
+  -webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;
+  background-image:radial-gradient(120% 60% at 78% -8%, rgba(44,74,110,.16), rgba(0,0,0,0) 60%);
+  background-repeat:no-repeat;background-attachment:fixed;}
+
+/* ---------- language toggle visibility ---------- */
+.zh{display:none}
+html[data-lang="zh"] .ja{display:none}
+html[data-lang="zh"] .zh{display:revert}
+
+/* ---------- layout ---------- */
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 22px}
+section{padding:18px 0 6px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.34em;color:var(--faint);
+  text-transform:uppercase}
+.sct-no{font-family:var(--mono);font-size:12px;letter-spacing:.3em;color:var(--oni-soft)}
+h2{font-family:var(--sans);font-weight:700;font-size:23px;letter-spacing:.01em;line-height:1.4;
+  margin:6px 0 4px}
+h2 .sub{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--muted);
+  font-weight:400;margin-top:6px}
+p{font-size:15.5px;margin:11px 0}
+.lead{color:var(--muted)}
+.divider{height:1px;background:var(--line);margin:30px 0 6px}
+a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(130,152,168,.4)}
+
+/* ---------- sticky bar ---------- */
+.bar{position:sticky;top:0;z-index:30;background:rgba(32,38,44,.92);
+  border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:11px;padding-bottom:11px}
+.bar .mark{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--muted)}
+.bar .mark b{color:var(--oni-soft);font-weight:600}
+.langsw{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.langsw button{font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.04em;
+  background:transparent;color:var(--muted);border:0;padding:6px 14px;cursor:pointer}
+html[data-lang="ja"] .langsw .b-ja,html[data-lang="zh"] .langsw .b-zh{background:var(--oni);color:#F4EDE9}
+
+/* ---------- hero ---------- */
+.hero{padding:54px 0 22px}
+.hero .eyebrow{margin-bottom:18px}
+.hero h1{font-family:var(--sans);font-weight:700;font-size:31px;line-height:1.5;letter-spacing:.005em}
+.hero h1 .q{color:var(--oni-soft)}
+.hero .tag{color:var(--muted);font-size:15.5px;margin-top:16px;max-width:30em}
+.hero .seam{height:3px;width:74px;margin-top:26px;
+  background:linear-gradient(90deg,var(--oni) 0 50%,var(--hou) 50% 100%)}
+
+/* ---------- 偽中国語 intro ---------- */
+.fake-en{color:var(--blue);font-family:var(--mono);font-size:.86em;letter-spacing:0;padding:0 .04em}
+.demo{margin:16px 0 4px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;
+  padding:16px 18px}
+.demo .dl{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--faint);
+  text-transform:uppercase;margin-bottom:10px}
+.demo .line{font-family:var(--serif);font-size:19px;line-height:1.9}
+.demo .rd{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);
+  color:var(--muted);font-size:14px}
+.demo.open .rd{display:block}
+.demo .hint{font-family:var(--sans);font-size:12px;color:var(--oni-soft);cursor:pointer;
+  margin-top:12px;display:inline-block;user-select:none}
+
+/* ---------- legend card ---------- */
+.legend{margin:22px 0 8px;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  background:var(--bg2)}
+.legend .meta{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;color:var(--muted);
+  padding:14px 20px 0}
+.legend .meta .dot{color:var(--oni-soft)}
+.legend .lt{font-family:var(--sans);font-weight:700;font-size:21px;padding:6px 20px 2px}
+.legend .ls{font-family:var(--sans);font-size:13px;color:var(--muted);padding:0 20px 14px}
+
+/* 3-state reader */
+.reader{margin:0 14px 14px;background:var(--paper);border-radius:10px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.regsw{display:flex;gap:0;border-bottom:1px solid var(--paper-line);padding:8px 8px 0}
+.regsw button{flex:1;font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.02em;
+  background:transparent;color:var(--paper-mut);border:0;border-bottom:2px solid transparent;
+  padding:7px 4px 9px;cursor:pointer}
+.story{padding:16px 18px 18px;color:var(--paper-ink);font-family:var(--serif);font-size:15.5px;
+  line-height:1.95}
+.story .reg{display:none}
+.reader[data-reg="fake"] .reg-fake,
+.reader[data-reg="ja"] .reg-ja,
+.reader[data-reg="zh"] .reg-zh{display:block}
+.reader[data-reg="fake"] .rg-fake,
+.reader[data-reg="ja"] .rg-ja,
+.reader[data-reg="zh"] .rg-zh{color:var(--paper-ink);border-bottom-color:var(--oni)}
+.story .fk-en{color:#3F6076;font-family:var(--mono);font-size:.84em;letter-spacing:0;padding:0 .04em}
+.story p{margin:0 0 10px}
+.story p:last-child{margin-bottom:0}
+.story .end{font-family:var(--mono);font-size:12.5px;color:var(--paper-mut);margin-top:12px;
+  letter-spacing:.04em}
+
+/* background + trivia */
+.bg-note{padding:2px 20px 6px;color:var(--muted);font-size:14.5px}
+.bg-note b{color:var(--ink);font-weight:600}
+details.acc{margin:6px 14px 16px;border-top:1px solid var(--line)}
+details.acc summary{list-style:none;cursor:pointer;font-family:var(--sans);font-size:13px;
+  font-weight:600;letter-spacing:.04em;color:var(--oni-soft);padding:12px 6px 12px;display:flex;
+  align-items:center;gap:8px}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary .pm{font-family:var(--mono);font-size:14px;color:var(--faint)}
+details.acc[open] summary .pm{color:var(--oni-soft)}
+.acc .body{padding:2px 8px 14px}
+.acc .tv{font-size:14px;color:var(--muted);margin:0 0 9px;padding-left:14px;position:relative}
+.acc .tv:before{content:"–";position:absolute;left:0;color:var(--oni-soft)}
+.acc .tv b{color:var(--ink);font-weight:600}
+
+/* ---------- dossier ---------- */
+.dossier{margin:18px 0 8px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);
+  padding:18px 20px 16px;position:relative;overflow:hidden}
+.dossier .tab{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.dossier.d-on .tab{background:rgba(168,64,47,.16);color:var(--oni-soft);border:1px solid rgba(168,64,47,.4)}
+.dossier.d-ho .tab{background:rgba(199,176,132,.14);color:var(--hou);border:1px solid rgba(199,176,132,.35)}
+.dossier h3{font-family:var(--sans);font-weight:700;font-size:20px;line-height:1.4}
+.dossier .o-title{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.06em;margin:3px 0 4px}
+.dossier .credits{font-family:var(--mono);font-size:11.5px;color:var(--faint);letter-spacing:.04em;
+  margin:8px 0 12px;line-height:1.7}
+.dossier .why{margin-top:13px;padding:12px 14px;border-radius:9px;background:var(--bg3);
+  border-left:3px solid var(--oni)}
+.dossier.d-ho .why{border-left-color:var(--hou)}
+.dossier .why .wl{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.1em;
+  color:var(--oni-soft);text-transform:uppercase;margin-bottom:5px}
+.dossier.d-ho .why .wl{color:var(--hou)}
+.dossier .why p{font-size:14.5px;margin:4px 0 0;color:var(--ink)}
+.glyph{position:absolute;right:-22px;bottom:-44px;font-family:var(--serif);font-size:200px;
+  line-height:1;font-weight:700;color:#fff;opacity:.03;pointer-events:none}
+
+/* ---------- 怨/報 mirror ---------- */
+.mirror{margin:18px 0 8px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);overflow:hidden}
+.mirror .axsw{display:flex;gap:8px;padding:16px 16px 0;flex-wrap:wrap}
+.mirror .axsw button{font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.02em;
+  background:var(--bg3);color:var(--muted);border:1px solid var(--line);border-radius:999px;
+  padding:7px 13px;cursor:pointer}
+.mirror[data-axis="1"] .ax1,.mirror[data-axis="2"] .ax2{background:var(--oni);color:#F4EDE9;border-color:var(--oni)}
+.mcols{display:flex;margin-top:14px;border-top:1px solid var(--line)}
+.mcol{flex:1 1 0;padding:16px 16px 18px;min-width:0}
+.mcol.left{background:rgba(168,64,47,.07);border-right:1px solid var(--line)}
+.mcol.right{background:rgba(199,176,132,.06)}
+.mcol .side{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:3px}
+.mcol.left .side{color:var(--oni-soft)} .mcol.right .side{color:var(--hou)}
+.mcol .big{font-family:var(--sans);font-weight:700;font-size:18px;margin-bottom:2px}
+.mcol .film{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.04em;margin-bottom:12px}
+.mcol .axbox{display:none}
+.mirror[data-axis="1"] .mcol .ab1,.mirror[data-axis="2"] .mcol .ab2{display:block}
+.mcol .qline{font-family:var(--sans);font-size:12px;letter-spacing:.05em;color:var(--muted);margin-bottom:6px}
+.mcol .val{font-size:15px;font-family:var(--serif);line-height:1.7}
+.mcol.left .val b{color:var(--oni-soft)} .mcol.right .val b{color:var(--hou-soft)}
+
+/* ---------- transmission ---------- */
+.flow{margin:16px 0 8px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);
+  padding:18px 20px}
+.flow .dir{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--oni-soft);
+  margin-bottom:4px}
+.flow h3{font-family:var(--sans);font-weight:700;font-size:18px;margin-bottom:8px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:12px 0 6px;
+  font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.chain .node{background:var(--bg3);border:1px solid var(--line);border-radius:7px;padding:5px 9px;
+  letter-spacing:.02em}
+.chain .ar{color:var(--oni-soft)}
+.flow .turn{margin-top:10px;font-size:14.5px;color:var(--muted)}
+.flow .turn b{color:var(--ink);font-weight:600}
+
+/* ---------- glossary / refs ---------- */
+.gl{display:flex;flex-direction:column;gap:0;margin:12px 0;border-top:1px solid var(--line)}
+.gl .row{display:flex;gap:14px;padding:11px 2px;border-bottom:1px solid var(--line);align-items:baseline}
+.gl .term{font-family:var(--sans);font-weight:700;font-size:14.5px;min-width:128px;color:var(--ink)}
+.gl .term .rb{font-family:var(--mono);font-size:11px;color:var(--faint);font-weight:400;display:block;letter-spacing:.04em}
+.gl .def{font-size:14px;color:var(--muted)}
+.refs{font-family:var(--mono);font-size:11.5px;color:var(--faint);line-height:2.05;margin:8px 0}
+.refs b{color:var(--muted);font-weight:600}
+
+/* ---------- footer ---------- */
+footer{margin-top:30px;border-top:1px solid var(--line);padding:30px 0 56px}
+footer .wrap{display:flex;flex-direction:column;gap:10px}
+.ethos{font-family:var(--sans);font-size:14px;color:var(--muted)}
+.ethos b{color:var(--oni-soft);font-weight:700}
+.sig{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--faint);text-transform:uppercase}
+
+@media(max-width:480px){
+  .hero h1{font-size:26px} h2{font-size:21px} .mcols{flex-direction:column}
+  .mcol.left{border-right:0;border-bottom:1px solid var(--line)}
+  .gl .row{flex-direction:column;gap:2px} .gl .term{min-width:0}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ STICKY BAR ============ -->
+<div class="bar"><div class="wrap">
+  <div class="mark">GROUP <b>Ⅳ</b> · 深掘り</div>
+  <div class="langsw">
+    <button class="b-ja" data-lang="ja">日本語</button>
+    <button class="b-zh" data-lang="zh">中文</button>
+  </div>
+</div></div>
+
+<!-- ============ HERO ============ -->
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Cross-Cultural Encounters Ⅰ · Group Ⅳ · 番外 / 資料パック</div>
+  <h1 class="ja">「<span class="q">怖さ</span>」は文化の鏡<br><span style="font-size:.62em;color:var(--muted);font-weight:400">― 発表で話しきれなかった、もう一段深いところ</span></h1>
+  <h1 class="zh">「<span class="q">恐惧</span>」是文化的镜子<br><span style="font-size:.62em;color:var(--muted);font-weight:400">― 发表里没讲完的、再深一层的东西</span></h1>
+  <p class="tag ja">都市伝説の完全版、映画の背景、そして「怖い話」が海を渡るとどう変わるか。発表のスライドには載せなかった資料をまとめた、おまけのページ。</p>
+  <p class="tag zh">都市传说的完整版、电影的背景，以及"恐怖故事"漂洋过海后会变成什么。这里收的是没放进发表幻灯片里的资料——一份番外。</p>
+  <div class="seam"></div>
+</div></header>
+
+<!-- ============ 0. 偽中国語 2.0 ============ -->
+<section><div class="wrap">
+  <div class="sct-no">00</div>
+  <h2 class="ja">偽中国語 2.0 という入口<span class="sub">FAKE CHINESE 2.0 · @jpnchnlang</span></h2>
+  <h2 class="zh">偽中国語 2.0 这个入口<span class="sub">FAKE CHINESE 2.0 · @jpnchnlang</span></h2>
+  <p class="ja">日本語から かな を抜き、<b style="color:var(--ink);font-weight:600">漢字＋中学英語</b>だけで書く文字遊び。中華圏の人も「なんとなく読める」のが面白さで、考案は <a href="https://x.com/jpnchnlang" target="_blank" rel="noopener">@jpnchnlang</a> さん。この資料パックの二つの都市伝説は、まず偽中国語で読めるようにしてあります（ボタンで <span class="fake-en">日本語</span>・中文の完全版にも切り替え可）。</p>
+  <p class="zh">把日语里的假名去掉、只用<b style="color:var(--ink);font-weight:600">汉字＋初中英语</b>来写的文字游戏。妙处在于中华圈的人也能"大致读懂"，由 <a href="https://x.com/jpnchnlang" target="_blank" rel="noopener">@jpnchnlang</a> 提出。这个资料包里的两则都市传说，默认就用偽中国語呈现（点按钮可切换成日语／中文完整版）。</p>
+
+  <div class="demo" id="demo">
+    <div class="dl ja">試しに一行</div><div class="dl zh">试读一行</div>
+    <div class="line">電車 always 停車。But 今、no 停車。20分 over。次々 通過。乗客 me only。</div>
+    <div class="rd ja">＝ 電車はいつも止まる。でも今は止まらない。20分以上。次々と（駅を）通過する。乗客は私だけ。</div>
+    <div class="rd zh">＝ 电车平时都会停。但现在不停。已经二十多分钟。一个个（车站）驶过。乘客只有我一个。</div>
+    <span class="hint" id="demoHint"><span class="ja">＋ 読みを表示</span><span class="zh">＋ 显示读法</span></span>
+  </div>
+</div></section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- ============ 1. 都市伝説 ============ -->
+<section><div class="wrap">
+  <div class="sct-no">01</div>
+  <h2 class="ja">二つの都市伝説 ― 完全版<span class="sub">URBAN LEGENDS · FULL TEXT + 3 READINGS</span></h2>
+  <h2 class="zh">两则都市传说 ― 完整版<span class="sub">URBAN LEGENDS · FULL TEXT + 3 READINGS</span></h2>
+  <p class="lead ja">発表では偽中国語の短縮版だけ。ここでは通しの本文を、偽中国語／日本語／中文の三つで読めます。</p>
+  <p class="lead zh">发表里只给了偽中国語的精简版。这里是完整正文，可在 偽中国語／日语／中文 三种之间切换阅读。</p>
+
+  <!-- きさらぎ駅 -->
+  <div class="legend">
+    <div class="meta"><span class="dot">●</span> 2004 / 01 / 08 ・ 2ch オカルト板「実況スレ」・ <span class="ja">日本</span><span class="zh">日本</span></div>
+    <div class="lt">きさらぎ駅</div>
+    <div class="ls ja">存在しない駅にたどり着いた、リアルタイム実況の神隠し</div>
+    <div class="ls zh">抵达一个不存在的车站——实时直播的"神隐"</div>
+
+    <div class="reader" data-reg="fake">
+      <div class="regsw">
+        <button class="rg-fake" data-reg="fake">偽中国語</button>
+        <button class="rg-ja" data-reg="ja">日本語</button>
+        <button class="rg-zh" data-reg="zh">中文</button>
+      </div>
+      <div class="story">
+        <div class="reg reg-fake">
+          <p>2004年・1月8日 夜。某私鉄 乗車。But 様子 strange。</p>
+          <p>電車 20分 over、no 停車。駅 次々 通過。</p>
+          <p>着 station = 「きさらぎ駅」。such 駅、map 上 not exist。</p>
+          <p>下車。周囲 nothing。徒歩 帰宅 try。</p>
+          <p>太鼓 sound、片足 old man、long tunnel… all weird。</p>
+          <p>掲示板 people、help advice 続々。But 状況 worse。</p>
+          <div class="end">「携帯 battery low so—」← last post。then 消息 gone。end 不明。</div>
+        </div>
+        <div class="reg reg-ja">
+          <p>2004年1月8日の深夜、2ちゃんねるのオカルト板の実況スレに、はすみと名乗る人物が書き込みを始めた。乗っている私鉄の電車が、いつもの駅をどれも通り過ぎ、20分以上止まらないという。</p>
+          <p>やがて着いたのは「きさらぎ駅」――どの路線図にも載っていない駅だった。降りても周囲には何もなく、自分がどこにいるのかも分からない。歩いて帰ろうとしたはすみは、太鼓のような音、片足の老人、長いトンネルなど、不可解な現象に次々と出くわす。</p>
+          <p>スレの住人たちは心配して助言を送り続けたが、状況は良くなる気配がない。</p>
+          <div class="end">「携帯の電池がもうないので」という書き込みを最後に、はすみは消息を絶った。結末は、誰にも分からないまま。</div>
+        </div>
+        <div class="reg reg-zh">
+          <p>2004年1月8日深夜，有人以"はすみ"为名，在日本匿名论坛2ch的灵异板"实况帖"里，开始直播自己的遭遇。她说自己乘坐的某条私铁电车，把平常的车站一个个驶过，二十多分钟都不停。</p>
+          <p>最后停靠的，是一个任何路线图上都没有的车站——"如月车站（きさらぎ駅）"。下车后周围空无一物，她甚至搞不清自己身在何处。她决定步行回家，途中接连撞见无法解释的怪事：像太鼓一样的鼓声、独脚的老人、望不到尽头的隧道……</p>
+          <p>帖子里的网友一直担心地替她出主意，可情况毫无好转的迹象。</p>
+          <div class="end">在"手机快没电了，所以——"这条留言之后，她就此失联。故事没有结局，至今无人知晓。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-note ja">舞台は <b>遠州鉄道</b>（浜松）と見られ、「新浜松発」「平仮名の駅名」などから、きさらぎ駅は <b>さぎの宮駅</b> がモデルではと囁かれる。当時のリアルタイム実況という形式自体が珍しく、それが恐怖を生んだ。</div>
+    <div class="bg-note zh">故事舞台一般被认为是浜松的 <b>远州铁道</b>，根据"新浜松发车""带假名的站名"等线索，有人推测如月车站的原型就是 <b>鹭之宫站（さぎの宮）</b>。当年那种实时直播的形式本身很罕见，正是它制造了恐惧。</div>
+
+    <details class="acc">
+      <summary><span class="pm">＋</span><span class="ja">トリビア・その後</span><span class="zh">冷知识・后续</span></summary>
+      <div class="body">
+        <p class="tv ja"><b>鉄道会社が公認</b>：遠州鉄道はさぎの宮駅を「きさらぎ駅ゆかりの地」と認め、公式サイトに特設ページまで作っている。</p>
+        <p class="tv zh"><b>铁路公司"官方认证"</b>：远州铁道承认鹭之宫站是"如月车站渊源之地"，甚至在官网做了专题页面。</p>
+        <p class="tv ja"><b>7年後の帰還</b>：2011年6月30日、「はすみ」を名乗る人物が「7年ぶりに普通の世界に帰ってこられた」と書き込んだ。本人かどうかは不明。</p>
+        <p class="tv zh"><b>七年后归来</b>：2011年6月30日，有自称"はすみ"的人留言"时隔七年回到了正常世界"。是否本人不明。</p>
+        <p class="tv ja"><b>恐怖からネタへ</b>：漫画『裏世界ピクニック』等に登場し、2020年にはSNSでトレンド入り、2022年には映画化。今では「クスリと笑えるネタ」としても親しまれる。</p>
+        <p class="tv zh"><b>从恐怖到梗</b>：曾出现在《里世界野餐》等漫画中，2020年登上社交平台热搜，2022年被改编成电影。如今也被当成"会心一笑的梗"。</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- 375路 -->
+  <div class="legend">
+    <div class="meta"><span class="dot">●</span> 1995 / 11 / 14 ・ <span class="ja">北京・終バス</span><span class="zh">北京・末班车</span> ・ 375 路</div>
+    <div class="lt">375路 / 三七五路</div>
+    <div class="ls ja">死体を乗せた終バスと、男を救った一人の老婆</div>
+    <div class="ls zh">载着尸体的末班车，和救了小伙子的一位老太太</div>
+
+    <div class="reader" data-reg="fake">
+      <div class="regsw">
+        <button class="rg-fake" data-reg="fake">偽中国語</button>
+        <button class="rg-ja" data-reg="ja">日本語</button>
+        <button class="rg-zh" data-reg="zh">中文</button>
+      </div>
+      <div class="story">
+        <div class="reg reg-fake">
+          <p>1995年・11月14日 深夜。北京。very cold。375路 終バス。</p>
+          <p>乗客 few：old 運転手、young 女車掌、夫婦、老婆、young man。</p>
+          <p>途中、軍大衣 people 数人 乗車。1人 抱える。feet 地 not touch。</p>
+          <p>夫婦 下車。then 老婆 stand、yell:「young man、my wallet steal！」</p>
+          <p>force 2人 下車。outside、老婆 grip him、震:「those people… no leg。corpse。me lie、you save。」</p>
+          <p>next day:bus + driver + 車掌 missing。report = police 無視。</p>
+          <div class="end">later、bus found in 郊外 溝。all dead、neck 折。tank inside = blood, not gas。</div>
+        </div>
+        <div class="reg reg-ja">
+          <p>1995年11月14日の深夜、北京。冷たい風の強い晩、人気のない道を375路の終バスがゆっくり走っていた。乗客は少なく、年配の運転手と若い女性車掌、それに若い夫婦、老婆、若い男だけ。</p>
+          <p>途中の停留所で、軍用コートを着た数人が「人」を抱えるようにして乗り込んできた――その人物は足が地に着かず、顔もはっきりしない。数駅先で若い夫婦が降りると、突然、老婆が立ち上がり、「この男が財布を盗んだ」と半狂乱で言い張り、次で一緒に降りて交番へ行けと迫った。</p>
+          <p>二人が降りると、老婆は男の腕を掴み、震えながら打ち明けた――風でコートがめくれたとき、あの数人には足がなかった。あれは死体だ。嘘の口実で、あなたをバスから降ろして助けたのだ、と。</p>
+          <div class="end">翌日、バス会社が終バスと運転手・車掌の失踪を届け出る。やがてバスは郊外の溝で見つかった。全員死亡、首はねじ折られ、燃料タンクの中身はガソリンではなく血だった。</div>
+        </div>
+        <div class="reg reg-zh">
+          <p>1995年11月14日深夜，北京，天冷风大。一辆375路末班车在偏僻路段缓缓行驶。车上人不多：一位上了年纪的司机、一名年轻女售票员，还有一对年轻夫妇、一位老太太和一个小伙子。</p>
+          <p>半路，几个身穿军大衣的人架着一"人"上了车，那人脚不沾地、面目模糊。又过几站，年轻夫妇下了车。忽然老太太站起来，发疯似地咬定小伙子偷了她的钱包，硬要他一起在前面下车去派出所。</p>
+          <p>两人下车后，老太太死死抓住他、浑身发抖地说：风把大衣吹开时，她看见那几个人根本没有腿——那是具尸体。她是编个由头，把他从车上救下来的。</p>
+          <div class="end">第二天，车站报案末班车连人带车失踪。事后那辆车在郊区水沟里被发现，车上人全死了，脖子都被扭断，油箱里装的不是汽油，而是血。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-note ja">この話は <b>作り話</b>とされるが、消える理由がそこにある。民俗学的には、これは<b>「真ん中の男」</b>という古い移動伝説の中国版で、最古の文字記録はアメリカの雑誌『The Bookman』(1904) にまで遡る。「乗客が実は死体」「他人が口実で主人公を降ろして助ける」という核が、形を変えて各地で語られてきた。</div>
+    <div class="bg-note zh">这个故事一般被视为 <b>虚构</b>，但它"传得开"的原因正在于此。从民俗学看，它其实是一个古老迁移传说<b>"中间的男人"</b>的中国本土版，最早的文字记录可追溯到美国杂志《The Bookman》（1904年）。"乘客其实是尸体""陌生人编借口把主角带下车救他"这个内核，换了形态在各地被反复讲述。</div>
+
+    <details class="acc">
+      <summary><span class="pm">＋</span><span class="ja">トリビア・元ネタ</span><span class="zh">冷知识・原型</span></summary>
+      <div class="body">
+        <p class="tv ja"><b>330路という兄弟版</b>：ほぼ同じ筋を「330路」で語る版もあり、両者は大同小異。375も330も、海淀の大学街から郊外（頤和園・香山）へ向かう、深夜の寂しい路線だった。</p>
+        <p class="tv zh"><b>"兄弟版"330路</b>：还有一个用"330路"讲、情节几乎一样的版本，两者大同小异。375、330都是从海淀大学区开往郊区（颐和园、香山）的深夜冷清线路。</p>
+        <p class="tv ja"><b>映画化</b>：2015年の中国ホラー映画『霊臆事件』は、この伝説を下敷きにしている。</p>
+        <p class="tv zh"><b>被翻拍</b>：2015年的中国恐怖片《灵臆事件》就是以这个传说为蓝本。</p>
+        <p class="tv ja"><b>破綻の指摘</b>：1995年の地図に話中の停留所は無く、実際の375路は西直門～北宮門で香山には行かない。燃料で100km超は走れず、死体の急速腐敗もあり得ない――作り話の証拠とされる。</p>
+        <p class="tv zh"><b>漏洞被点破</b>：1995年的地图上并无故事里的站点，真实375路是西直门—北宫门、根本不到香山；剩油跑不了一百多公里，尸体也不可能极速腐烂——都被当作虚构的证据。</p>
+      </div>
+    </details>
+  </div>
+</div></section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- ============ 2. 映画資料 ============ -->
+<section><div class="wrap">
+  <div class="sct-no">02</div>
+  <h2 class="ja">二本の映画 ― 資料<span class="sub">FILMS · DOSSIERS · 怨 vs 報</span></h2>
+  <h2 class="zh">两部电影 ― 资料<span class="sub">FILMS · DOSSIERS · 怨 vs 報</span></h2>
+  <p class="lead ja">発表では論点だけ。ここではあらすじと背景を少し詳しく、「怨」と「報」を体現する二本として並べます。</p>
+  <p class="lead zh">发表里只点到论点。这里把剧情和背景讲细一些，作为分别体现"怨"与"报"的两部片并列。</p>
+
+  <!-- リング -->
+  <div class="dossier d-on">
+    <div class="glyph">怨</div>
+    <div class="tab">怨 · 日本</div>
+    <h3 class="ja">リング</h3><h3 class="zh">午夜凶铃 / リング</h3>
+    <div class="o-title">1998 ・ 東宝 ・ 95min</div>
+    <div class="credits ja">監督 中田秀夫 / 原作 鈴木光司『リング』(1991) / 脚本 高橋洋 / 音楽 川井憲次<br>配給収入 約10億円。後の J ホラー・ブームの火付け役。</div>
+    <div class="credits zh">导演 中田秀夫 / 原著 铃木光司《午夜凶铃》(1991) / 编剧 高桥洋 / 配乐 川井宪次<br>票房约十亿日元，是后来日式恐怖热潮的"点火者"。</div>
+    <p class="ja">見た者が <b style="color:var(--ink);font-weight:600">7日後に死ぬ</b>という「呪いのビデオ」。テレビ局ディレクター浅川玲子が、姪を含む若者四人の不審死を追ううち、その正体に行き着く。テープは伊豆大島の山村家に絡み、井戸に落とされて死んだ <b style="color:var(--ink);font-weight:600">山村貞子</b> の怨念が、映像を介して人を呪っていた。助かる道はただ一つ――テープをダビングし、別の誰かに見せること。</p>
+    <p class="zh">看过的人会在 <b style="color:var(--ink);font-weight:600">第七天死去</b> 的"诅咒录像带"。电视台导演浅川玲子在追查包括外甥女在内的四名年轻人离奇死亡时，逐渐查到真相：录像带牵连着伊豆大岛的山村家，被推下井而死的 <b style="color:var(--ink);font-weight:600">山村贞子</b> 的怨念，正借影像诅咒着人。活下去只有一个办法——把录像带翻录，再放给另一个人看。</p>
+    <div class="why">
+      <div class="wl ja">なぜ「怨」か</div><div class="wl zh">为何是"怨"</div>
+      <p class="ja"><b style="color:var(--oni-soft)">無差別</b>――貞子と縁のない者でも、見れば呪われる。<b style="color:var(--oni-soft)">解けない</b>――「治す」方法が呪いを他人へ転嫁すること自体で、連鎖は終わらない。自分が助かれば誰かが死ぬ。</p>
+      <p class="zh"><b style="color:var(--oni-soft)">无差别</b>——哪怕与贞子毫无瓜葛，只要看了就被诅咒。<b style="color:var(--oni-soft)">解不开</b>——"解法"本身就是把诅咒转嫁给别人，连锁永不终结。你自己得救，就有人替你去死。</p>
+    </div>
+  </div>
+
+  <!-- 山村老屍 -->
+  <div class="dossier d-ho">
+    <div class="glyph">報</div>
+    <div class="tab">報 · 中華圏</div>
+    <h3 class="ja">山村老屍</h3><h3 class="zh">山村老屍</h3>
+    <div class="o-title">1999 ・ 香港 ・ A Wicked Ghost</div>
+    <div class="credits ja">監督・脚本 梁鴻華 / 製作 寰宇 / 主演 呉鎮宇・黎姿 ほか<br>ヒットを受け 2000・2002 年に続編。香港版『リング』とも評される。</div>
+    <div class="credits zh">导演・编剧 梁鸿华 / 出品 寰宇 / 主演 吴镇宇・黎姿 等<br>因卖座在2000、2002年推出续集。常被称作"港版午夜凶铃"。</div>
+    <p class="ja">四人の若者が屍油を使った <b style="color:var(--ink);font-weight:600">招魂遊び</b> をし、枉死の女鬼 <b style="color:var(--ink);font-weight:600">楚人美</b> を呼び覚ます。彼女は粤劇の名旦だったが、金のため体を売らされた末、金持ちと再婚したい夫に「不貞」と仕立て上げられ、村人に打ち殺された。その怨みで三日のうちに村人66人を死なせる。数年後、捨てられていた彼女の遺骨が都市開発で乱され、怨気が再び目覚める。</p>
+    <p class="zh">四个年轻人用尸油玩 <b style="color:var(--ink);font-weight:600">招魂游戏</b>，唤醒了枉死的女鬼 <b style="color:var(--ink);font-weight:600">楚人美</b>。她本是粤剧名旦，为生计被迫卖身，却被一心想另娶富家女的丈夫诬为"红杏出墙"，被村民活活打死。含冤的她三天内害死村里66人。多年后，被弃的遗骨因城市开发被扰动，怨气再度苏醒。</p>
+    <div class="why">
+      <div class="wl ja">なぜ「報」か</div><div class="wl zh">为何是"报"</div>
+      <p class="ja"><b style="color:var(--hou-soft)">冤有頭・債有主</b>――恨みには明確な相手（夫と加担した村）がいる。怒りは村全体に及んだが、それは特定の筋を晴らす行為であり、その筋を通せば <b style="color:var(--hou-soft)">鎮められる</b> 余地がある。連鎖して無関係な他人へ広がる貞子とは違う。</p>
+      <p class="zh"><b style="color:var(--hou-soft)">冤有头、债有主</b>——怨恨有明确的对象（丈夫与同谋的村子）。她的怒火虽波及全村，但那是在了结一桩具体的冤屈，只要把这个"头"理顺，就有 <b style="color:var(--hou-soft)">被平息</b> 的余地。这与会连锁蔓延到无关者身上的贞子不同。</p>
+    </div>
+  </div>
+
+  <!-- mirror -->
+  <div class="mirror" data-axis="1">
+    <div class="axsw">
+      <button class="ax1" data-axis="1"><span class="ja">ものさし① 誰を祟るか</span><span class="zh">尺① 祟谁</span></button>
+      <button class="ax2" data-axis="2"><span class="ja">ものさし② 終われるか</span><span class="zh">尺② 能否了结</span></button>
+    </div>
+    <div class="mcols">
+      <div class="mcol left">
+        <div class="side">日本 · 怨</div>
+        <div class="big ja">リング / 貞子</div><div class="big zh">午夜凶铃 / 贞子</div>
+        <div class="film">RING · 1998</div>
+        <div class="axbox ab1">
+          <div class="qline ja">誰を祟る？</div><div class="qline zh">祟谁？</div>
+          <div class="val ja"><b>無差別</b>。見た者なら<br>誰でも。因縁は要らない。</div>
+          <div class="val zh"><b>无差别</b>。只要看过，<br>谁都行，不论有无瓜葛。</div>
+        </div>
+        <div class="axbox ab2">
+          <div class="qline ja">終われる？</div><div class="qline zh">能了结吗？</div>
+          <div class="val ja"><b>解けない</b>。転嫁して<br>連鎖を続けるしかない。</div>
+          <div class="val zh"><b>解不开</b>。只能转嫁、<br>让连锁继续下去。</div>
+        </div>
+      </div>
+      <div class="mcol right">
+        <div class="side">中華圏 · 報</div>
+        <div class="big ja">山村老屍 / 楚人美</div><div class="big zh">山村老屍 / 楚人美</div>
+        <div class="film">A WICKED GHOST · 1999</div>
+        <div class="axbox ab1">
+          <div class="qline ja">誰を祟る？</div><div class="qline zh">祟谁？</div>
+          <div class="val ja"><b>選ばれた者</b>。因縁の<br>ある相手＝加害の筋。</div>
+          <div class="val zh"><b>被选中者</b>。有瓜葛的<br>对象＝加害的那条线。</div>
+        </div>
+        <div class="axbox ab2">
+          <div class="qline ja">終われる？</div><div class="qline zh">能了结吗？</div>
+          <div class="val ja"><b>解ける</b>。筋を通せば<br>鎮められる余地がある。</div>
+          <div class="val zh"><b>能了结</b>。理顺冤情，<br>就有被平息的余地。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="lead ja" style="font-size:13.5px">※ 面白いことに、「報」の『山村老屍』自体が『リング』の翻案で、楚人美の造形や這う動きは貞子を踏まえ、劇中には呪いのビデオの要素まである。鏡は二重になっている。</p>
+  <p class="lead zh" style="font-size:13.5px">※ 有趣的是，"报"这一边的《山村老屍》本身就是对《午夜凶铃》的翻案：楚人美的造型和爬行借鉴了贞子，片中甚至有"诅咒录像带"的元素。这面镜子是双层的。</p>
+</div></section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- ============ 3. 跨文化転播 ============ -->
+<section><div class="wrap">
+  <div class="sct-no">03</div>
+  <h2 class="ja">海を渡る怖さ ― 相互転播<span class="sub">CROSS-CULTURAL TRANSMISSION · BOTH WAYS</span></h2>
+  <h2 class="zh">漂洋过海的恐怖 ― 相互转播<span class="sub">CROSS-CULTURAL TRANSMISSION · BOTH WAYS</span></h2>
+  <p class="lead ja">発表では方向だけ触れた部分。怖い象徴ほど、海を渡ると角が取れて「遊ばれる」――その双方向を辿ります。</p>
+  <p class="lead zh">发表里只点了方向。越是吓人的符号，漂洋过海后越容易被磨平棱角、被"玩"起来——这里把双向都走一遍。</p>
+
+  <!-- 中→日 -->
+  <div class="flow">
+    <div class="dir">中華圏 → 日本</div>
+    <h3 class="ja">僵尸 が「キョンシー」になるまで</h3>
+    <h3 class="zh">"僵尸"如何变成日本的「キョンシー」</h3>
+    <div class="chain">
+      <span class="node">僵尸 / 中国民間</span><span class="ar">→</span>
+      <span class="node">霊幻道士 香港 1985</span><span class="ar">→</span>
+      <span class="node">幽幻道士 台湾 1986</span><span class="ar">→</span>
+      <span class="node">TBS 放映 1987.1.12</span><span class="ar">→</span>
+      <span class="node">キョンシーブーム</span>
+    </div>
+    <p class="ja">台湾映画『幽幻道士（原題・殭屍小子）』が、1987年1月12日にTBS「月曜ロードショー」で放映され大ヒット。両腕を前に出してピョンピョン跳ねるキョンシーを子どもたちが真似し、ヒロイン「テンテン」は人気者に。日本オリジナルの続編ドラマ『来来！キョンシーズ』まで作られた。</p>
+    <p class="zh">台湾电影《幽幻道士（原名・殭屍小子）》于1987年1月12日在TBS"周一影院"播出，大获成功。孩子们纷纷模仿那种双臂前伸、蹦蹦跳跳的僵尸，女主角"恬恬"成了人气明星，甚至催生了日本原创的续集剧《来来！僵尸小子》。</p>
+    <div class="turn ja"><b>変わったところ</b>：中国の民間信仰に根ざす死霊が、日本では子ども文化の可愛い人気者に。後年は LINE スタンプにもなった。</div>
+    <div class="turn zh"><b>变味之处</b>：扎根于中国民间信仰的死灵，在日本成了儿童文化里可爱的人气角色，后来还做成了 LINE 表情。</div>
+  </div>
+
+  <!-- 日→中華圏 -->
+  <div class="flow">
+    <div class="dir">日本 → 中華圏</div>
+    <h3 class="ja">貞子 が「萌え」になるまで</h3>
+    <h3 class="zh">贞子如何变得"萌"起来</h3>
+    <div class="chain">
+      <span class="node">貞子 / 日本最恐の怨霊</span><span class="ar">→</span>
+      <span class="node">午夜凶铃 中華圏へ</span><span class="ar">→</span>
+      <span class="node">童年陰影</span><span class="ar">→</span>
+      <span class="node">萌化 · cosplay · 表情包</span>
+    </div>
+    <p class="ja">「テレビから這い出る」名場面は、中華圏の多くの人にとって「童年陰影」。だがやがて萌え化が進み、ACG 百科事典『萌娘百科』には「贞子（萌属性）」の項目すらある――普段は長髪で陰森だが、髪を分けて笑うと萌え娘になる、という「落差萌え」。今やコスプレや表情包（スタンプ）の定番で、「最も愛されるいじられ役」の一つ。</p>
+    <p class="zh">"从电视里爬出来"那一幕，对中华圈很多人是"童年阴影"。但后来萌化越走越深，ACG 百科《萌娘百科》里甚至有"贞子（萌属性）"词条——平时长发阴森，可一旦拨开头发笑起来就变成萌妹子，这叫"落差萌"。如今她是 cosplay 和表情包的常客，是"最受欢迎的被调侃对象"之一。</p>
+    <div class="turn ja"><b>変わったところ</b>：最恐の怨霊が、中華圏では可愛くいじられるアイコンに。恐怖は親しみへ反転した。</div>
+    <div class="turn zh"><b>变味之处</b>：最恐的怨灵，在中华圈成了被可爱地调侃的符号。恐惧反转成了亲昵。</div>
+  </div>
+
+  <p class="ja" style="margin-top:16px">同じ動きが、向きを変えて二度起きている。<b style="color:var(--ink);font-weight:600">怖い象徴は、海を渡ると角が取れて遊ばれる。</b>「どう怖がるか」だけでなく、「よその怖さをどう受け取り、作り変えるか」にも、その文化の癖が出る。</p>
+  <p class="zh" style="margin-top:16px">同一种过程，换了方向发生了两次。<b style="color:var(--ink);font-weight:600">越吓人的符号，漂洋过海后越被磨平棱角、被玩起来。</b>不只是"如何害怕"，"如何接收并改造别人的恐怖"，同样照出一个文化的脾性。</p>
+</div></section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- ============ 4. 用語 + 出処 ============ -->
+<section><div class="wrap">
+  <div class="sct-no">04</div>
+  <h2 class="ja">用語と出処<span class="sub">GLOSSARY · SOURCES</span></h2>
+  <h2 class="zh">用语与出处<span class="sub">GLOSSARY · SOURCES</span></h2>
+
+  <div class="gl">
+    <div class="row"><div class="term">怨念<span class="rb">おんねん</span></div><div class="def"><span class="ja">晴らせぬ恨みのエネルギー。</span><span class="zh">无法消解的怨恨能量。</span></div></div>
+    <div class="row"><div class="term">地縛霊<span class="rb">じばくれい</span></div><div class="def"><span class="ja">特定の場所に縛られた霊。</span><span class="zh">被某个地方束缚住的灵。</span></div></div>
+    <div class="row"><div class="term">無差別<span class="rb">むさべつ</span></div><div class="def"><span class="ja">相手を選ばないこと。怨の特徴。</span><span class="zh">不挑对象、随机。"怨"的特征。</span></div></div>
+    <div class="row"><div class="term">冤<span class="rb">えん / yuān</span></div><div class="def"><span class="ja">濡れ衣・不当な仕打ち。報の出発点。</span><span class="zh">蒙受的不白之冤。"报"的起点。</span></div></div>
+    <div class="row"><div class="term">報<span class="rb">ほう / bào</span></div><div class="def"><span class="ja">筋の通った返報。冤有頭・債有主。</span><span class="zh">有来由的报应。冤有头、债有主。</span></div></div>
+    <div class="row"><div class="term">偽中国語 2.0<span class="rb">@jpnchnlang</span></div><div class="def"><span class="ja">漢字＋中学英語で書く日本語遊び。</span><span class="zh">用汉字＋初中英语写日语的文字游戏。</span></div></div>
+  </div>
+
+  <div class="refs">
+    <b>きさらぎ駅</b> — ja.wikipedia『きさらぎ駅』; 遠州鉄道 公式「きさらぎ駅」<br>
+    <b>375路</b> — 知乎「1995年北京375路…是真是假？」; 民俗起源「真ん中の男 / The Bookman, 1904」(G. Bennett &amp; P. Smith)<br>
+    <b>リング</b> — ja.wikipedia『リング (1998年の映画)』『リング (小説)』<br>
+    <b>山村老屍</b> — zh.wikipedia『山村老屍』<br>
+    <b>幽幻道士</b> — ja.wikipedia『幽幻道士』<br>
+    <b>貞子の萌化</b> — 萌娘百科「贞子（萌属性）」<br>
+    <b>偽中国語 2.0</b> — @jpnchnlang (x.com/jpnchnlang)
+  </div>
+</div></section>
+
+<!-- ============ FOOTER ============ -->
+<footer><div class="wrap">
+  <div class="ethos ja">この資料は <b>暗示 であって 展示 ではない</b>。直接は見せず、想像の余地を残す――発表と同じ姿勢で作っています。</div>
+  <div class="ethos zh">这份资料是 <b>暗示，而非展示</b>。不直接给你看，留出想象的余地——和发表抱着同样的姿态。</div>
+  <div class="sig">Cross-Cultural Encounters Ⅰ · Group Ⅳ · 2026</div>
+</div></footer>
+
+<script>
+(function(){
+  // global language
+  document.querySelectorAll('.langsw button').forEach(function(b){
+    b.addEventListener('click',function(){document.documentElement.dataset.lang=b.dataset.lang;});
+  });
+  // 3-state legend readers
+  document.querySelectorAll('.reader').forEach(function(r){
+    r.querySelectorAll('.regsw button').forEach(function(b){
+      b.addEventListener('click',function(){r.dataset.reg=b.dataset.reg;});
+    });
+  });
+  // 怨/報 mirror axes
+  document.querySelectorAll('.mirror').forEach(function(m){
+    m.querySelectorAll('.axsw button').forEach(function(b){
+      b.addEventListener('click',function(){m.dataset.axis=b.dataset.axis;});
+    });
+  });
+  // 偽中国語 demo
+  var demo=document.getElementById('demo'), hint=document.getElementById('demoHint');
+  if(hint){hint.addEventListener('click',function(){
+    demo.classList.toggle('open');
+    var on=demo.classList.contains('open');
+    hint.querySelector('.ja').textContent = on?'－ 読みを隠す':'＋ 読みを表示';
+    hint.querySelector('.zh').textContent = on?'－ 收起读法':'＋ 显示读法';
+  });}
+})();
+</script>
+</body>
+</html>
